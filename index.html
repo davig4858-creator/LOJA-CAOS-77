@@ -2,237 +2,385 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DK HAMBURGUERIA — Painel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DK HAMBURGUERIA</title>
 <style>
-/* DK HAMBURGUERIA — VISUAL FUTURISTA PREMIUM | CSS APENAS */
-:root{
-  --bg:#090810;
-  --surface:#13111d;
-  --surface2:#1b1728;
-  --border:#342743;
-  --purple:#9b5cff;
-  --purple2:#6d28d9;
-  --gold:#f3c75b;
-  --gold2:#b98525;
-  --text:#f8f5ff;
-  --muted:#aaa0bd;
-  --green:#36d99a;
-  --red:#ff647f;
-}
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Roboto,Arial,sans-serif}
-html{scroll-behavior:smooth}
-body{
-  color:var(--text);
-  min-height:100vh;
-  padding:clamp(14px,3vw,32px);
-  line-height:1.55;
-  background:
-    radial-gradient(ellipse at 8% 0%,#5b21b622 0,transparent 32%),
-    radial-gradient(ellipse at 96% 8%,#b8892720 0,transparent 26%),
-    linear-gradient(145deg,#08070d 0%,#100c18 48%,#090810 100%);
-  background-attachment:fixed;
-}
-.topo{
-  max-width:1180px;margin:0 auto 24px;text-align:center;
-  padding:clamp(26px,5vw,42px) 20px;
-  position:relative;overflow:hidden;
-  border:1px solid #f3c75b55;border-radius:22px;
-  background:linear-gradient(120deg,#17101f 0%,#28163d 52%,#15101e 100%);
-  box-shadow:0 18px 50px #0008,inset 0 1px #ffffff0b;
-}
-.topo:before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(110deg,transparent 15%,#b879ff0b 48%,#f3c75b0b 75%,transparent 100%);
-}
-.topo h1{
-  position:relative;color:var(--gold);
-  font-size:clamp(25px,4.4vw,39px);font-weight:900;
-  letter-spacing:clamp(1px,.35vw,3px);line-height:1.2;
-  text-shadow:0 0 22px #f3c75b24;
-}
-.abas{max-width:1180px;margin:0 auto 16px;display:flex;gap:12px}
-.botaoAba{
-  flex:1;min-height:52px;padding:14px 18px;
-  border:1px solid #392b4b;border-radius:13px;
-  background:linear-gradient(145deg,#171320,#100e18);
-  color:var(--muted);font-size:14px;font-weight:800;letter-spacing:.2px;
-  cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s,box-shadow .2s;
-  box-shadow:0 7px 20px #0003;
-}
-.botaoAba:hover{border-color:#8b5bd0;color:#eee5ff;transform:translateY(-1px)}
-.botaoAba.ativa{
-  color:#211707;border-color:#f3c75b;
-  background:linear-gradient(135deg,#ffe08a 0%,#e7b844 55%,#bd8629 100%);
-  box-shadow:0 8px 24px #d9a83b25,inset 0 1px #fff8d8;
-}
-.conteudoAba{
-  display:none;max-width:1180px;margin:0 auto 20px;
-  padding:clamp(18px,3vw,30px);
-  background:linear-gradient(145deg,#171320f5,#100e18f7);
-  border:1px solid #392b4b;border-radius:19px;
-  box-shadow:0 18px 46px #0006,inset 0 1px #ffffff08;
-  backdrop-filter:blur(12px);
-}
-.conteudoAba.visivel{display:block}
-h2{
-  color:var(--gold);font-size:clamp(21px,2.8vw,28px);
-  font-weight:850;letter-spacing:-.4px;margin:0 0 20px;
-}
-h3{
-  color:#e8dcff;font-size:16px;font-weight:800;
-  margin:27px 0 12px;letter-spacing:.15px;
-}
-input{
-  width:100%;padding:14px 16px;
-  border:1px solid #382b49;border-radius:12px;
-  background:linear-gradient(180deg,#0c0a12,#100d17);
-  color:var(--text);margin:7px 0;font-size:15px;
-  outline:none;transition:border-color .18s,box-shadow .18s,background .18s;
-}
-input::placeholder{color:#80758f}
-input:focus{border-color:#9b5cff;background:#120e1b;box-shadow:0 0 0 3px #9b5cff20,0 0 18px #9b5cff0b}
-.botao{
-  width:100%;padding:14px 16px;border:1px solid transparent;
-  border-radius:12px;font-size:14px;font-weight:850;
-  letter-spacing:.15px;margin:7px 0;cursor:pointer;
-  transition:transform .18s,filter .18s,box-shadow .18s;
-}
-.botao:hover{filter:brightness(1.08);transform:translateY(-2px)}
-.botao:active{transform:translateY(0)}
-.botaoDourado{
-  color:#251a07;background:linear-gradient(135deg,#ffe18b,#e9b943 58%,#c58a2a);
-  border-color:#f6d16b;box-shadow:0 7px 20px #d9a83b17,inset 0 1px #fff9df;
-}
-.botaoVerde{color:#dffff1;background:linear-gradient(135deg,#164e3b,#1c7653);border-color:#2b956b}
-.botaoVermelho{color:#ffe6eb;background:linear-gradient(135deg,#4a1d30,#76263e);border-color:#8f3652}
-.botaoMais,.botaoMenos{
-  width:40px;height:40px;min-width:40px;border-radius:11px;
-  font-weight:800;font-size:21px;cursor:pointer;
-  border:1px solid transparent;transition:transform .15s,filter .15s;
-}
-.botaoMais{background:linear-gradient(135deg,#164e3b,#1c7653);color:#c6ffe2;border-color:#2b956b}
-.botaoMenos{background:linear-gradient(135deg,#4a1d30,#76263e);color:#ffd8e0;border-color:#8f3652}
-.botaoMais:hover,.botaoMenos:hover{filter:brightness(1.13);transform:translateY(-1px)}
-.item{
-  background:linear-gradient(120deg,#1c1728,#15111e);
-  border:1px solid #342743;border-radius:14px;
-  padding:15px 17px;margin:10px 0;
-  display:flex;justify-content:space-between;align-items:center;
-  flex-wrap:wrap;gap:12px;
-  box-shadow:0 7px 20px #0002,inset 0 1px #ffffff05;
-  transition:border-color .18s,transform .18s;
-}
-.item:hover{border-color:#63478a;transform:translateY(-1px)}
-.item>span{font-weight:700;line-height:1.45;flex:1;min-width:130px;color:#f4efff}
-.quantidadeItem{
-  background:#0b0911;border:1px solid #3a2c4b;border-radius:10px;
-  padding:7px 12px;min-width:40px;text-align:center;
-  color:var(--gold);font-weight:850;font-variant-numeric:tabular-nums;
-}
-.totalDia{
-  background:linear-gradient(120deg,#24172f,#17111f 60%,#21182b);
-  border:1px solid #b98b3b;border-radius:16px;
-  padding:20px;margin:21px 0;text-align:center;
-  color:var(--gold);font-size:clamp(18px,2.6vw,23px);font-weight:900;
-  box-shadow:0 10px 28px #0003,inset 0 1px #ffffff09;
-}
-.historicoPedido{
-  background:linear-gradient(145deg,#15111e,#100d17);
-  border:1px solid #342743;border-radius:14px;
-  padding:17px;margin:13px 0;line-height:1.8;overflow-wrap:anywhere;
-  box-shadow:0 8px 22px #0002;
-}
-.botoesQuantidade{display:flex;align-items:center;gap:9px;flex-shrink:0}
-.aviso{
-  background:linear-gradient(120deg,#251a36,#191321);
-  border:1px solid #5a3a7a;border-radius:12px;
-  padding:14px 16px;margin:15px 0;color:#e0d2f5;line-height:1.55;
-}
-button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-@media(max-width:700px){
-  body{padding:11px;background-attachment:scroll}
-  .topo{padding:25px 15px;margin-bottom:16px;border-radius:17px}
-  .topo h1{font-size:clamp(22px,6vw,29px);letter-spacing:1px}
-  .abas{gap:8px}
-  .botaoAba{min-height:48px;padding:12px 9px;font-size:13px;line-height:1.3;border-radius:11px}
-  .conteudoAba{padding:16px;border-radius:15px}
-  h3{margin-top:22px}
-  .item{padding:13px;gap:10px}
-  .botao{font-size:13px;padding:13px 10px}
-}
-@media(max-width:420px){
-  .abas{flex-direction:column}
-  .botaoAba{width:100%;border-radius:11px}
-  .topo h1{font-size:22px}
-  .botaoMais,.botaoMenos{width:35px;height:35px;min-width:35px}
-  .quantidadeItem{min-width:33px;padding:6px 9px}
-  .botoesQuantidade{gap:6px}
-}
-
+:root{--bg:#08070d;--card:#14111d;--purple:#a855f7;--gold:#f4ca68;--green:#16734d;--red:#8d2945;--border:#39264e;--text:#fff}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;padding:18px;min-height:100vh;color:var(--text);background:radial-gradient(ellipse at 50% -10%,#552477 0%,transparent 45%),radial-gradient(ellipse at bottom right,#251234 0%,transparent 40%),var(--bg)}
+button{cursor:pointer;font-weight:bold;transition:.18s}
+button:hover{filter:brightness(1.12);transform:translateY(-2px)}
+button:active{transform:scale(.98)}
+.topo{max-width:1100px;margin:0 auto 20px;padding:30px 15px;text-align:center;background:linear-gradient(135deg,#17101f,#321943,#17101f);border:1px solid #f3c75b80;border-radius:20px;box-shadow:0 8px 30px #0008,0 0 22px #a855f722}
+.topo h1{margin:0;color:var(--gold);font-size:clamp(25px,5vw,40px);letter-spacing:2px}
+.abas,.conteudo{max-width:1100px;margin:0 auto 16px}
+.abas{display:flex;gap:10px}
+.botaoAba{flex:1;padding:15px 8px;border:1px solid var(--border);border-radius:13px;background:linear-gradient(145deg,#1d1728,#110e18);color:#d8cde5;font-size:13px;box-shadow:0 4px 12px #0005}
+.botaoAba.ativa{background:linear-gradient(135deg,#ffe8a3,#d5a33e);color:#241708;border-color:var(--gold)}
+.conteudo{display:none;padding:23px;background:linear-gradient(145deg,#171320f5,#100d18f5);border:1px solid #49315e;border-radius:18px;box-shadow:0 10px 35px #0007}
+.conteudo.visivel{display:block}
+h2{color:var(--gold);margin:0 0 20px;padding-bottom:12px;border-bottom:1px solid #49315e;font-size:21px;letter-spacing:1px}
+h3{color:#e6d4ff;margin:28px 0 13px;font-size:16px}
+input{width:100%;padding:15px;margin:7px 0;background:#0c0a12;color:white;border:1px solid #423050;border-radius:11px;font-size:15px}
+input::placeholder{color:#887c98}
+input:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 3px #a855f722}
+label{display:block;color:var(--gold);font-size:12px;font-weight:bold;margin-top:12px}
+.linha{display:flex;gap:10px;flex-wrap:wrap}
+.linha>*{flex:1;min-width:110px}
+.botao{width:100%;padding:14px;border:0;border-radius:11px;margin:7px 0;font-size:13px;letter-spacing:.4px;box-shadow:0 4px 12px #0004}
+.dourado{background:linear-gradient(135deg,#ffe6a0,#c28c2c);color:#241707}
+.verde{background:linear-gradient(135deg,#21865c,#10583b);color:white}
+.vermelho{background:linear-gradient(135deg,#a83b59,#702039);color:white}
+.aviso{padding:15px;background:linear-gradient(110deg,#291b39,#1b1426);border:1px solid #68428b;border-left:4px solid var(--purple);border-radius:11px;margin:16px 0 10px;color:#eadbff;font-weight:bold;font-size:14px}
+#listaLanchesPedido{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.item{background:linear-gradient(145deg,#211a2d,#171320);border:1px solid #443052;padding:14px;border-radius:13px;margin:9px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;box-shadow:0 4px 12px #0003}
+.item>span{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:bold;line-height:1.5}
+#listaLanchesPedido .item{margin:0;flex-direction:column;align-items:stretch;border-top:2px solid #8d4dc0}
+#listaLanchesPedido .item>span{font-size:14px;min-height:40px}
+.botoesQuantidade{display:flex;align-items:center;justify-content:space-between;gap:9px;padding-top:9px;border-top:1px solid #49315e}
+.botaoMais,.botaoMenos{width:40px;height:40px;border:0;border-radius:10px;font-size:23px}
+.botaoMais{background:linear-gradient(135deg,#25885e,#10583b);color:white}
+.botaoMenos{background:linear-gradient(135deg,#a83b59,#702039);color:white}
+.quantidadeItem{color:var(--gold);font-weight:bold;font-size:18px}
+.totalDia{text-align:center;padding:23px 15px;margin:22px 0;border:1px solid var(--gold);border-radius:15px;background:linear-gradient(135deg,#30203c,#1b1425);color:var(--gold);font-size:22px;font-weight:bold}
+.historicoPedido{padding:17px;margin:13px 0;background:linear-gradient(145deg,#1d1728,#110e18);border:1px solid #49315e;border-left:4px solid var(--gold);border-radius:13px;line-height:1.9;overflow-wrap:anywhere}
+.historicoPedido strong{color:var(--gold)}
+#listaLanchesCadastrados .item{border-left:3px solid var(--purple)}
+#itensDoPedido .item{border-left:3px solid var(--gold)}
+#itensDoPedido>p,#listaLanchesPedido>p,#listaLanchesCadastrados>p,#historicoPedidos>p,#relatorioDiario>p{color:#b9adc9;padding:15px;background:#100d17;border:1px dashed #49315e;border-radius:11px;text-align:center}
+.painelFinanceiro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.resumoFinanceiro{padding:18px 12px;text-align:center;border:1px solid var(--gold);border-radius:14px;background:linear-gradient(145deg,#30203c,#17111f);display:flex;flex-direction:column;justify-content:center;gap:12px;min-width:0}
+.resumoFinanceiro span{font-size:12px;color:#e6d4ff;font-weight:bold}
+.resumoFinanceiro strong{font-size:21px;color:var(--gold);overflow-wrap:anywhere}
+.resumoFinanceiro.loja{border-color:#25885e}.resumoFinanceiro.loja strong{color:#52d69a}
+.resumoFinanceiro.pessoal{border-color:var(--purple)}.resumoFinanceiro.pessoal strong{color:#c58aff}
+.diaFinanceiro{background:linear-gradient(145deg,#211a2d,#15111e);border:1px solid var(--border);border-left:4px solid var(--gold);padding:16px;margin:12px 0;border-radius:12px;line-height:2;overflow-wrap:anywhere}
+.diaFinanceiro strong{color:var(--gold)}
+.diaFinanceiro .lojaTexto{color:#52d69a;font-weight:bold}
+.diaFinanceiro .pessoalTexto{color:#c58aff;font-weight:bold}
+.resumoDia{display:block;padding-bottom:9px;margin-bottom:9px;border-bottom:1px solid #49315e}
+@media(max-width:600px){body{padding:10px}.topo{padding:23px 10px;margin-bottom:14px}.botaoAba{padding:13px 5px;font-size:11px}.conteudo{padding:15px;border-radius:14px}h2{font-size:18px}h3{font-size:14px}#listaLanchesPedido{gap:8px}#listaLanchesPedido .item{padding:10px}#listaLanchesPedido .item>span{font-size:12px}.botaoMais,.botaoMenos{width:36px;height:36px}.totalDia{font-size:19px}.painelFinanceiro{grid-template-columns:1fr}}
+@media(max-width:360px){.abas{flex-direction:column}.linha{flex-direction:column;gap:3px}}
 </style>
 </head>
 <body>
-<div class="topo"><h1>DK HAMBURGUERIA</h1></div>
-<div class="abas">
-<button class="botaoAba ativa" onclick="mudarAba(0)">📋 Lançar Pedidos</button>
-<button class="botaoAba" onclick="mudarAba(1)">🍔 Cadastrar Lanches</button>
+<header class="topo"><h1>DK HAMBURGUERIA</h1></header>
+<nav class="abas">
+<button class="botaoAba ativa" onclick="mudarAba(0)">📋 PEDIDOS</button>
+<button class="botaoAba" onclick="mudarAba(1)">🍔 LANCHES</button>
+<button class="botaoAba" onclick="mudarAba(2)">📊 ADMINISTRAÇÃO</button>
+</nav>
+
+<section class="conteudo visivel" id="aba0">
+<h2>NOVO PEDIDO</h2>
+<input id="nomeCliente" placeholder="Nome do cliente">
+<input id="enderecoCliente" placeholder="Endereço">
+<input id="taxaEntrega" type="number" min="0" step="0.01" placeholder="Taxa de entrega R$">
+<div class="aviso">🎁 COMBO — informe o nome e o valor</div>
+<div class="linha">
+<input id="nomeCombo" placeholder="Nome do combo">
+<input id="valorCombo" type="number" min="0.01" step="0.01" placeholder="Valor R$">
 </div>
-<div class="conteudoAba visivel" id="aba0">
-<h2>Novo Pedido</h2>
-<input type="text" id="nomeCliente" placeholder="Nome do cliente">
-<input type="text" id="enderecoCliente" placeholder="Endereço">
-<input type="number" id="taxaEntrega" step="0.01" placeholder="Taxa de Entrega R$">
-<div class="aviso">🎁 Combo — digite nome e valor:</div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;">
-<input type="text" id="nomeCombo" placeholder="Nome do Combo" style="flex:1;min-width:150px;margin:0;">
-<input type="number" id="valorCombo" step="0.01" placeholder="R$" style="width:100px;margin:0;">
+<button class="botao verde" onclick="adicionarComboAoPedido()">➕ ADICIONAR COMBO</button>
+<h3>🍔 LANCHES DISPONÍVEIS</h3><div id="listaLanchesPedido"></div>
+<h3>📝 ITENS DO PEDIDO</h3><div id="itensDoPedido"></div>
+<div class="totalDia">VENDAS DO DIA: R$ <span id="somaDia">0,00</span><div style="font-size:14px;color:white;margin-top:10px">Pedido atual: R$ <span id="totalAtual">0,00</span></div></div>
+<div class="linha">
+<button class="botao verde" onclick="finalizarPedido()">✅ FINALIZAR PEDIDO</button>
+<button class="botao dourado" onclick="imprimirPedido()">🖨️ IMPRIMIR</button>
 </div>
-<button class="botao botaoVerde" style="margin-top:8px;" onclick="adicionarComboAoPedido()">➕ Adicionar Combo</button>
-<h3>🍔 Lanches disponíveis:</h3><div id="listaLanchesPedido"></div>
-<h3>📝 Itens do pedido:</h3><div id="itensDoPedido"></div>
-<div class="totalDia">💰 Total vendido no dia: R$ <span id="somaDia">0.00</span></div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;">
-<button class="botao botaoVerde" style="flex:1;min-width:140px;" onclick="finalizarPedido()">✅ Finalizar Pedido</button>
-<button class="botao botaoDourado" style="flex:1;min-width:140px;" onclick="imprimirPedido()">🖨️ Imprimir</button>
+<div class="linha">
+<button class="botao dourado" onclick="salvarEDownloadDia()">💾 SALVAR VENDAS</button>
+<button class="botao vermelho" onclick="limparHistoricoDia()">🗑️ LIMPAR DIA</button>
 </div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;">
-<button class="botao botaoDourado" style="flex:1;min-width:140px;" onclick="salvarEDownloadDia()">💾 Salvar/Vendas</button>
-<button class="botao botaoVermelho" style="flex:1;min-width:140px;" onclick="limparHistoricoDia()">🗑️ Limpar Dia</button>
+<h3>📜 HISTÓRICO DO DIA</h3><div id="historicoPedidos"></div>
+</section>
+
+<section class="conteudo" id="aba1">
+<h2>CADASTRAR LANCHES</h2>
+<input id="nomeLancheNovo" placeholder="Nome do lanche">
+<input id="precoLancheNovo" type="number" min="0.01" step="0.01" placeholder="Preço R$">
+<button class="botao dourado" onclick="cadastrarLanche()">➕ CADASTRAR LANCHE</button>
+<h3>📋 LANCHES CADASTRADOS</h3><div id="listaLanchesCadastrados"></div>
+</section>
+
+<section class="conteudo" id="aba2">
+<h2>📊 ADMINISTRAÇÃO FINANCEIRA</h2>
+<div class="aviso">FECHAMENTO FINANCEIRO — DIVISÃO AUTOMÁTICA<br><br>🏪 70% PARA A LOJA<br>👤 30% PARA VOCÊ</div>
+<label for="mesRelatorio">SELECIONE O MÊS</label>
+<input type="month" id="mesRelatorio" onchange="atualizarAdministracao()">
+<div class="painelFinanceiro">
+<div class="resumoFinanceiro"><span>💰 TOTAL VENDIDO NO MÊS</span><strong>R$ <span id="totalMes">0,00</span></strong></div>
+<div class="resumoFinanceiro loja"><span>🏪 70% — LOJA</span><strong>R$ <span id="valorLojaMes">0,00</span></strong></div>
+<div class="resumoFinanceiro pessoal"><span>👤 30% — VOCÊ</span><strong>R$ <span id="valorPessoalMes">0,00</span></strong></div>
 </div>
-<h3>📜 Histórico de pedidos do dia:</h3><div id="historicoPedidos"></div>
-</div>
-<div class="conteudoAba" id="aba1">
-<h2>Cadastrar Lanches</h2>
-<input type="text" id="nomeLancheNovo" placeholder="Nome do lanche">
-<input type="number" id="precoLancheNovo" step="0.01" placeholder="Preço R$">
-<button class="botao botaoDourado" onclick="cadastrarLanche()">➕ Cadastrar Lanche</button>
-<h3>📋 Lanches cadastrados:</h3><div id="listaLanchesCadastrados"></div>
-</div>
+<h3>📅 FECHAMENTO DE CADA DIA</h3><div id="relatorioDiario"></div>
+</section>
+
 <script>
-let abaAtual=0,lanches=[],itensPedidoAtual=[],historicoPedidos=[];
-function salvarLocal(c,v){try{localStorage.setItem(c,JSON.stringify(v));return true}catch(e){return false}}
-function carregarLocal(c){try{const d=localStorage.getItem(c);return d?JSON.parse(d):[]}catch(e){return []}}
-function baixarArquivoTexto(n,t){const b=new Blob([t],{type:'text/plain'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u)}
-document.addEventListener('DOMContentLoaded',function(){lanches=carregarLocal('lanches');historicoPedidos=carregarLocal('historicoPedidos');mudarAba(0)});
-function mudarAba(n){abaAtual=n;document.querySelectorAll('.conteudoAba').forEach((e,i)=>e.classList.toggle('visivel',i===n));document.querySelectorAll('.botaoAba').forEach((e,i)=>e.classList.toggle('ativa',i===n));carregarLanchesPedido();carregarListaCadastrados();carregarHistorico();calcularTotalDoDia()}
-function adicionarComboAoPedido(){const n=document.getElementById('nomeCombo').value.trim(),v=Number(document.getElementById('valorCombo').value);if(!n||!v||v<=0){alert('⚠️ Preencha nome e valor do combo!');return}itensPedidoAtual.push({nome:'🎁 '+n,preco:v});document.getElementById('nomeCombo').value='';document.getElementById('valorCombo').value='';atualizarItensPedido();alert('✅ Combo adicionado!')}
-function carregarLanchesPedido(){const d=document.getElementById('listaLanchesPedido');d.innerHTML='';lanches.forEach(l=>{const q=contarItemPedido(l.nome);d.innerHTML+=`<div class="item"><span>${l.nome} — R$ ${Number(l.preco).toFixed(2)}</span><div class="botoesQuantidade"><button class="botaoMenos" onclick="removerUmDoPedido('${l.nome}')">−</button><span class="quantidadeItem">${q}</span><button class="botaoMais" onclick="adicionarAoPedido('${l.nome}',${l.preco})">+</button></div></div>`})}
-function contarItemPedido(n){return itensPedidoAtual.filter(i=>i.nome===n).length}
-function adicionarAoPedido(n,v){itensPedidoAtual.push({nome:n,preco:v});atualizarItensPedido();carregarLanchesPedido()}
-function removerUmDoPedido(n){const i=itensPedidoAtual.findIndex(x=>x.nome===n);if(i!==-1){itensPedidoAtual.splice(i,1);atualizarItensPedido();carregarLanchesPedido()}}
-function atualizarItensPedido(){const d=document.getElementById('itensDoPedido');d.innerHTML='';itensPedidoAtual.forEach((x,i)=>{d.innerHTML+=`<div class="item"><span>${x.nome} — R$ ${x.preco.toFixed(2)}</span><button class="botao botaoVermelho" style="width:auto;padding:6px 10px;" onclick="removerItem(${i})">✕</button></div>`})}
-function removerItem(i){itensPedidoAtual.splice(i,1);atualizarItensPedido();carregarLanchesPedido()}
-function finalizarPedido(){const nc=document.getElementById('nomeCliente').value.trim(),ec=document.getElementById('enderecoCliente').value.trim(),tx=Number(document.getElementById('taxaEntrega').value)||0;if(!nc){alert('⚠️ Digite o nome do cliente!');return}if(itensPedidoAtual.length===0){alert('⚠️ Adicione pelo menos um item!');return}let t=0;itensPedidoAtual.forEach(i=>t+=i.preco);t+=tx;const p={dataHora:new Date().toLocaleString('pt-BR'),nomeCliente:nc,endereco:ec,taxaEntrega:tx,itens:[...itensPedidoAtual],total:t};historicoPedidos.push(p);salvarLocal('historicoPedidos',historicoPedidos);carregarHistorico();calcularTotalDoDia();itensPedidoAtual=[];document.getElementById('nomeCliente').value='';document.getElementById('enderecoCliente').value='';document.getElementById('taxaEntrega').value='';atualizarItensPedido();carregarLanchesPedido();alert('✅ Pedido salvo! Total: R$ '+t.toFixed(2))}
-function calcularTotalDoDia(){let t=0;historicoPedidos.forEach(p=>t+=p.total);document.getElementById('somaDia').textContent=t.toFixed(2);salvarLocal('vendasDia',t)}
-function carregarHistorico(){const d=document.getElementById('historicoPedidos');d.innerHTML='';if(historicoPedidos.length===0){d.innerHTML='<p style="opacity:0.7;text-align:center;padding:20px;">Nenhum pedido salvo ainda.</p>';return}historicoPedidos.forEach((p,i)=>{let it='';p.itens.forEach(x=>it+='• '+x.nome+' — R$ '+x.preco.toFixed(2)+'<br>');d.innerHTML+=`<div class="historicoPedido"><strong>#${i+1} — ${p.dataHora}</strong><br><strong>Cliente:</strong> ${p.nomeCliente}<br>${p.endereco?'<strong>Endereço:</strong> '+p.endereco+'<br>':''}<strong>Itens:</strong><br>${it}${p.taxaEntrega>0?'<strong>Entrega:</strong> R$ '+p.taxaEntrega.toFixed(2)+'<br>':''}<strong style="color:#D4AF37;font-size:16px;">TOTAL: R$ ${p.total.toFixed(2)}</strong><br><button class="botao botaoVermelho" style="margin-top:8px;padding:8px;" onclick="excluirPedido(${i})">🗑️ Excluir este pedido</button></div>`})}
-function excluirPedido(i){if(!confirm('Excluir este pedido?'))return;historicoPedidos.splice(i,1);salvarLocal('historicoPedidos',historicoPedidos);carregarHistorico();calcularTotalDoDia()}
-function imprimirPedido(){const nc=document.getElementById('nomeCliente').value||'Cliente',ec=document.getElementById('enderecoCliente').value||'',tx=Number(document.getElementById('taxaEntrega').value)||0,agrupado={};itensPedidoAtual.forEach(i=>{if(!agrupado[i.nome])agrupado[i.nome]={qtd:0,preco:i.preco};agrupado[i.nome].qtd++});let st=0,linhas=[];linhas.push('==========================');linhas.push('    DK HAMBURGUERIA');linhas.push('==========================');linhas.push('DATA: '+new Date().toLocaleString('pt-BR'));linhas.push('CLIENTE: '+nc);if(ec)linhas.push('ENDERECO: '+ec);linhas.push('--------------------------');linhas.push('ITENS:');for(const n in agrupado){const x=agrupado[n],v=x.qtd*x.preco;st+=v;linhas.push(x.qtd+'x '+n);linhas.push('       R$ '+v.toFixed(2))}linhas.push('--------------------------');linhas.push('SUBTOTAL....: R$ '+st.toFixed(2));if(tx>0)linhas.push('ENTREGA.....: R$ '+tx.toFixed(2));linhas.push('--------------------------');linhas.push('TOTAL.......: R$ '+(st+tx).toFixed(2));linhas.push('==========================');linhas.push('Obrigado! Volte sempre!');linhas.push('');linhas.push('');linhas.push('');const textoFinal=linhas.join('\n');window.location.href='rawbt://print?text='+encodeURIComponent(textoFinal)}
-function salvarEDownloadDia(){if(historicoPedidos.length===0){alert('⚠️ Nenhum pedido salvo ainda!');return}calcularTotalDoDia();const d=new Date().toLocaleDateString('pt-BR').replace(/\//g,'-');let r='==============================\n';r+='   DK HAMBURGUERIA\n';r+='RELATORIO DE VENDAS — '+new Date().toLocaleDateString('pt-BR')+'\n';r+='==============================\n\n';let tg=0;historicoPedidos.forEach((p,i)=>{tg+=p.total;r+='PEDIDO '+(i+1)+' — '+p.dataHora+'\n';r+='Cliente: '+p.nomeCliente+'\n';if(p.endereco)r+='Endereco: '+p.endereco+'\n';r+='Itens:\n';p.itens.forEach(x=>r+='  - '+x.nome+'  R$ '+x.preco.toFixed(2)+'\n');if(p.taxaEntrega>0)r+='  Entrega: R$ '+p.taxaEntrega.toFixed(2)+'\n';r+='TOTAL: R$ '+p.total.toFixed(2)+'\n';r+='------------------------------\n\n'});r+='\n==============================\n';r+='TOTAL GERAL DO DIA: R$ '+tg.toFixed(2)+'\n';r+='Quantidade de pedidos: '+historicoPedidos.length+'\n';r+='==============================\n';baixarArquivoTexto('vendas_'+d+'.txt',r);alert('💾 Relatório baixado com sucesso!')}
-function limparHistoricoDia(){if(historicoPedidos.length===0){alert('Ja esta vazio!');return}if(!confirm('⚠️ Primeiro faca o download do relatorio!\nTem certeza que deseja apagar TODOS os pedidos?'))return;historicoPedidos=[];salvarLocal('historicoPedidos',historicoPedidos);carregarHistorico();calcularTotalDoDia();alert('🗑️ Historico limpo! Pronto para o proximo dia!')}
-function cadastrarLanche(){const n=document.getElementById('nomeLancheNovo').value.trim(),v=Number(document.getElementById('precoLancheNovo').value);if(!n||!v||v<=0){alert('⚠️ Digite nome e preco valido!');return}lanches.push({nome:n,preco:v});salvarLocal('lanches',lanches);document.getElementById('nomeLancheNovo').value='';document.getElementById('precoLancheNovo').value='';carregarLanchesPedido();carregarListaCadastrados();alert('✅ Lanche cadastrado!')}
-function carregarListaCadastrados(){const d=document.getElementById('listaLanchesCadastrados');d.innerHTML='';lanches.forEach((l,i)=>{d.innerHTML+=`<div class="item"><span>${l.nome} — R$ ${Number(l.preco).toFixed(2)}</span><button class="botao botaoVermelho" style="width:auto;padding:6px 10px;" onclick="excluirLanche(${i})">Excluir</button></div>`})}
-function excluirLanche(i){lanches.splice(i,1);salvarLocal('lanches',lanches);carregarLanchesPedido();carregarListaCadastrados()}
+"use strict";
+
+let lanches=[];
+let itensPedidoAtual=[];
+let historicoPedidos=[];
+let registrosAdministracao=[];
+
+function ler(chave,padrao){
+  try{const valor=localStorage.getItem(chave);return valor===null?padrao:JSON.parse(valor);}
+  catch(e){return padrao;}
+}
+function salvar(chave,dados){
+  try{localStorage.setItem(chave,JSON.stringify(dados));return true;}
+  catch(e){alert("Erro ao salvar. Verifique o espaço disponível no navegador.");return false;}
+}
+function moeda(v){return Number(v||0).toFixed(2).replace(".",",");}
+function escapar(v){
+  return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function dataISO(timestamp){
+  const d=new Date(Number(timestamp));
+  return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+}
+function mudarAba(n){
+  document.querySelectorAll(".conteudo").forEach((el,i)=>el.classList.toggle("visivel",i===n));
+  document.querySelectorAll(".botaoAba").forEach((el,i)=>el.classList.toggle("ativa",i===n));
+  atualizar();
+  if(n===2)atualizarAdministracao();
+}
+function cadastrarLanche(){
+  const nome=document.getElementById("nomeLancheNovo").value.trim();
+  const preco=Number(document.getElementById("precoLancheNovo").value);
+  if(!nome||!Number.isFinite(preco)||preco<=0){alert("Digite o nome e um preço válido!");return;}
+  const novo={id:"L"+Date.now()+Math.random(),nome,preco};
+  lanches.push(novo);
+  if(!salvar("dk_lanches",lanches)){lanches.pop();return;}
+  document.getElementById("nomeLancheNovo").value="";
+  document.getElementById("precoLancheNovo").value="";
+  atualizar();alert("Lanche cadastrado com sucesso!");
+}
+function excluirLanche(id){
+  if(!confirm("Deseja excluir este lanche?"))return;
+  const anterior=lanches;lanches=lanches.filter(l=>l.id!==id);
+  if(!salvar("dk_lanches",lanches)){lanches=anterior;return;}
+  atualizar();
+}
+function carregarCadastrados(){
+  const d=document.getElementById("listaLanchesCadastrados");d.innerHTML="";
+  if(!lanches.length){d.innerHTML="<p>Nenhum lanche cadastrado.</p>";return;}
+  lanches.forEach(l=>{d.innerHTML+=`<div class="item"><span>${escapar(l.nome)} — R$ ${moeda(l.preco)}</span><button class="botao vermelho" style="width:auto" onclick="excluirLanche('${l.id}')">EXCLUIR</button></div>`;});
+}
+function carregarLanchesPedido(){
+  const d=document.getElementById("listaLanchesPedido");d.innerHTML="";
+  if(!lanches.length){d.innerHTML="<p>Nenhum lanche cadastrado.</p>";return;}
+  lanches.forEach(l=>{
+    const q=itensPedidoAtual.filter(x=>x.lancheId===l.id).length;
+    d.innerHTML+=`<div class="item"><span>${escapar(l.nome)}<br>R$ ${moeda(l.preco)}</span><div class="botoesQuantidade"><button class="botaoMenos" onclick="removerUm('${l.id}')">−</button><span class="quantidadeItem">${q}</span><button class="botaoMais" onclick="adicionar('${l.id}')">+</button></div></div>`;
+  });
+}
+function adicionar(id){
+  const l=lanches.find(x=>x.id===id);if(!l)return;
+  itensPedidoAtual.push({nome:l.nome,preco:Number(l.preco),lancheId:l.id});atualizar();
+}
+function removerUm(id){
+  const i=itensPedidoAtual.findIndex(x=>x.lancheId===id);if(i!==-1)itensPedidoAtual.splice(i,1);atualizar();
+}
+function adicionarComboAoPedido(){
+  const nome=document.getElementById("nomeCombo").value.trim();
+  const preco=Number(document.getElementById("valorCombo").value);
+  if(!nome||!Number.isFinite(preco)||preco<=0){alert("Preencha o nome e o valor do combo!");return;}
+  itensPedidoAtual.push({nome:"Combo: "+nome,preco,tipo:"combo"});
+  document.getElementById("nomeCombo").value="";document.getElementById("valorCombo").value="";atualizar();
+}
+function removerItem(i){itensPedidoAtual.splice(i,1);atualizar();}
+function subtotal(){return itensPedidoAtual.reduce((s,x)=>s+Number(x.preco),0);}
+function taxa(){return Math.max(0,Number(document.getElementById("taxaEntrega").value)||0);}
+function total(){return subtotal()+taxa();}
+function carregarItens(){
+  const d=document.getElementById("itensDoPedido");d.innerHTML="";
+  if(!itensPedidoAtual.length)d.innerHTML="<p>Nenhum item adicionado.</p>";
+  itensPedidoAtual.forEach((x,i)=>{d.innerHTML+=`<div class="item"><span>${escapar(x.nome)} — R$ ${moeda(x.preco)}</span><button class="botao vermelho" style="width:auto" onclick="removerItem(${i})">✕</button></div>`;});
+  document.getElementById("totalAtual").textContent=moeda(total());
+}
+function finalizarPedido(){
+  const nome=document.getElementById("nomeCliente").value.trim();
+  const endereco=document.getElementById("enderecoCliente").value.trim();
+  if(!nome){alert("Digite o nome do cliente!");return;}
+  if(!itensPedidoAtual.length){alert("Adicione pelo menos um item!");return;}
+  const agora=Date.now();
+  const pedido={id:agora,nome,endereco,taxa:taxa(),itens:itensPedidoAtual.map(x=>({...x})),subtotal:subtotal(),total:total(),data:new Date(agora).toLocaleString("pt-BR"),timestamp:agora};
+  registrosAdministracao.push({...pedido});
+  if(!salvar("dk_administracao",registrosAdministracao)){registrosAdministracao.pop();return;}
+  historicoPedidos.push(pedido);
+  if(!salvar("dk_historico",historicoPedidos)){
+    historicoPedidos.pop();registrosAdministracao.pop();salvar("dk_administracao",registrosAdministracao);return;
+  }
+  itensPedidoAtual=[];
+  ["nomeCliente","enderecoCliente","taxaEntrega"].forEach(id=>document.getElementById(id).value="");
+  atualizar();alert("Pedido finalizado e registrado na administração!");
+}
+function carregarHistorico(){
+  const d=document.getElementById("historicoPedidos");d.innerHTML="";
+  if(!historicoPedidos.length){d.innerHTML="<p>Nenhum pedido finalizado.</p>";return;}
+  historicoPedidos.forEach(p=>{
+    const itens=(p.itens||[]).map(x=>`${escapar(x.nome)} — R$ ${moeda(x.preco)}`).join("<br>");
+    d.innerHTML+=`<div class="historicoPedido"><strong>👤 ${escapar(p.nome)}</strong><br>📍 ${escapar(p.endereco||"Não informado")}<br>🕒 ${escapar(p.data||"")}<br>${itens}<br>Taxa: R$ ${moeda(p.taxa)}<br><strong>TOTAL: R$ ${moeda(p.total)}</strong><br><button class="botao vermelho" onclick="excluirPedido(${p.id})">🗑️ EXCLUIR PEDIDO</button></div>`;
+  });
+}
+function excluirPedido(id){
+  if(!confirm("Deseja excluir este pedido somente do histórico? Os valores da Administração serão preservados."))return;
+  const anterior=historicoPedidos;historicoPedidos=historicoPedidos.filter(p=>p.id!==id);
+  if(!salvar("dk_historico",historicoPedidos)){historicoPedidos=anterior;return;}
+  atualizar();
+}
+function atualizar(){
+  carregarCadastrados();carregarLanchesPedido();carregarItens();carregarHistorico();
+  const hoje=dataISO(Date.now());
+  const soma=historicoPedidos.reduce((s,p)=>s+(dataISO(p.timestamp||p.id)===hoje?Number(p.total||0):0),0);
+  document.getElementById("somaDia").textContent=moeda(soma);
+  atualizarAdministracao();
+}
+
+/* IMPRESSÃO TÉRMICA: recibo limpo, preto e branco, com largura de 58 ou 80 mm.
+   O padrão é 80 mm. Para impressora de 58 mm, altere PAPEL_MM para 58. */
+function imprimirPedido(){
+  const nome=document.getElementById("nomeCliente").value.trim();
+  const endereco=document.getElementById("enderecoCliente").value.trim();
+  if(!nome||!itensPedidoAtual.length){alert("Informe o cliente e adicione itens antes de imprimir!");return;}
+
+  const PAPEL_MM=80;
+  const agora=new Date();
+  const itens=itensPedidoAtual.map(x=>`
+    <div class="produto"><span>${escapar(x.nome)}</span><strong>R$ ${moeda(x.preco)}</strong></div>
+  `).join("");
+
+  const html=`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comanda DK</title>
+  <style>
+    @page{size:${PAPEL_MM}mm auto;margin:2mm}
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif}
+    body{width:100%;max-width:${PAPEL_MM-6}mm;margin:0 auto;font-size:12px;line-height:1.35}
+    .cabecalho{text-align:center;padding:5px 0 10px;border-bottom:2px dashed #000}
+    .cabecalho h1{font-size:20px;font-weight:900;letter-spacing:.5px;margin:0 0 4px}
+    .cabecalho p{font-size:10px;margin:2px 0}
+    .titulo{text-align:center;font-size:14px;font-weight:900;margin:10px 0}
+    .dados{padding:7px 0;border-bottom:1px dashed #000}
+    .dados p{margin:4px 0;overflow-wrap:anywhere}
+    .secao{font-size:12px;font-weight:900;margin:10px 0 5px;padding-bottom:4px;border-bottom:1px solid #000}
+    .produto{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;padding:5px 0;border-bottom:1px dotted #777}
+    .produto span{flex:1;overflow-wrap:anywhere}
+    .produto strong{white-space:nowrap}
+    .financeiro{padding:8px 0;border-bottom:1px dashed #000}
+    .linhaValor{display:flex;justify-content:space-between;gap:8px;margin:5px 0}
+    .total{display:flex;justify-content:space-between;gap:8px;font-size:17px;font-weight:900;padding:10px 0;border-top:2px solid #000;border-bottom:2px solid #000}
+    .rodape{text-align:center;padding:12px 0 4px;font-size:11px;font-weight:bold}
+    .rodape p{margin:4px 0}
+    @media print{body{width:100%;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+  </style></head><body>
+    <div class="cabecalho"><h1>DK HAMBURGUERIA</h1><p>PEDIDO / COMANDA</p><p>QUALIDADE E SABOR!</p></div>
+    <div class="titulo">COMPROVANTE DO PEDIDO</div>
+    <div class="dados">
+      <p><b>CLIENTE:</b> ${escapar(nome)}</p>
+      <p><b>ENDEREÇO:</b> ${escapar(endereco||"Não informado")}</p>
+      <p><b>DATA:</b> ${agora.toLocaleDateString("pt-BR")} &nbsp; <b>HORA:</b> ${agora.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}</p>
+    </div>
+    <div class="secao">ITENS DO PEDIDO</div>
+    ${itens}
+    <div class="financeiro">
+      <div class="linhaValor"><span>SUBTOTAL:</span><b>R$ ${moeda(subtotal())}</b></div>
+      <div class="linhaValor"><span>TAXA DE ENTREGA:</span><b>R$ ${moeda(taxa())}</b></div>
+    </div>
+    <div class="total"><span>TOTAL:</span><span>R$ ${moeda(total())}</span></div>
+    <div class="rodape"><p>OBRIGADO PELA PREFERÊNCIA!</p><p>DK HAMBURGUERIA</p><p>VOLTE SEMPRE!</p></div>
+    <script>window.onload=function(){setTimeout(function(){window.print();},350);};<\/script>
+  </body></html>`;
+
+  const janela=window.open("","_blank");
+  if(!janela){alert("Permita janelas pop-up para imprimir.");return;}
+  janela.document.open();janela.document.write(html);janela.document.close();
+}
+
+/* EXPORTA O HISTÓRICO VISÍVEL DO DIA */
+function salvarEDownloadDia(){
+  if(!historicoPedidos.length){alert("Não existem vendas no histórico para baixar!");return;}
+  const texto=historicoPedidos.map(p=>
+    `PEDIDO\nCliente: ${p.nome}\nEndereço: ${p.endereco||"Não informado"}\nData: ${p.data||""}\n`+
+    (p.itens||[]).map(x=>`${x.nome} - R$ ${moeda(x.preco)}`).join("\n")+
+    `\nTaxa: R$ ${moeda(p.taxa)}\nTOTAL: R$ ${moeda(p.total)}\n--------------------`
+  ).join("\n\n");
+  const blob=new Blob(["\uFEFF"+texto],{type:"text/plain;charset=utf-8"});
+  const url=URL.createObjectURL(blob);const a=document.createElement("a");
+  a.href=url;a.download="vendas-DK-"+new Date().toLocaleDateString("pt-BR").replace(/\//g,"-")+".txt";
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+/* LIMPA SOMENTE O HISTÓRICO VISÍVEL. ADMINISTRAÇÃO FICA PRESERVADA. */
+function limparHistoricoDia(){
+  if(!historicoPedidos.length){alert("Histórico vazio!");return;}
+  if(!confirm("Deseja apagar os pedidos do histórico? Os dados da Administração serão preservados."))return;
+  const anterior=historicoPedidos;historicoPedidos=[];
+  if(!salvar("dk_historico",historicoPedidos)){historicoPedidos=anterior;return;}
+  atualizar();alert("Histórico limpo! Os dados da Administração continuam salvos.");
+}
+
+/* ADMINISTRAÇÃO INDEPENDENTE DO HISTÓRICO */
+function atualizarAdministracao(){
+  const campoMes=document.getElementById("mesRelatorio");if(!campoMes)return;
+  if(!campoMes.value){
+    const d=new Date();campoMes.value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;
+  }
+  const mes=campoMes.value;
+  const relatorio=document.getElementById("relatorioDiario");
+  const registros=registrosAdministracao.filter(p=>{
+    const data=dataISO(p.timestamp||p.id);
+    return data.slice(0,7)===mes;
+  });
+  const agrupado={};
+  registros.forEach(p=>{
+    const dia=dataISO(p.timestamp||p.id);
+    if(!agrupado[dia])agrupado[dia]=0;
+    agrupado[dia]+=Number(p.total||0);
+  });
+  const totalMes=registros.reduce((s,p)=>s+Number(p.total||0),0);
+  const loja=totalMes*0.70;
+  const pessoal=totalMes*0.30;
+  document.getElementById("totalMes").textContent=moeda(totalMes);
+  document.getElementById("valorLojaMes").textContent=moeda(loja);
+  document.getElementById("valorPessoalMes").textContent=moeda(pessoal);
+  const dias=Object.keys(agrupado).sort();
+  if(!dias.length){relatorio.innerHTML="<p>Nenhuma venda registrada na Administração neste mês.</p>";return;}
+  relatorio.innerHTML=dias.map(dia=>{
+    const valor=agrupado[dia];
+    const dataFormatada=dia.split("-").reverse().join("/");
+    return `<div class="diaFinanceiro">
+      <span class="resumoDia"><strong>📅 ${dataFormatada}</strong></span>
+      <div>Total vendido: <strong>R$ ${moeda(valor)}</strong></div>
+      <div class="lojaTexto">🏪 Loja (70%): R$ ${moeda(valor*.70)}</div>
+      <div class="pessoalTexto">👤 Você (30%): R$ ${moeda(valor*.30)}</div>
+    </div>`;
+  }).join("");
+}
+
+/* INICIALIZAÇÃO E RECUPERAÇÃO DOS DADOS SALVOS */
+lanches=ler("dk_lanches",[]);
+historicoPedidos=ler("dk_historico",[]);
+registrosAdministracao=ler("dk_administracao",[]);
+
+/* Compatibilidade com pedidos antigos: adiciona timestamp quando possível. */
+registrosAdministracao=registrosAdministracao.map(p=>({...p,timestamp:p.timestamp||p.id}));
+historicoPedidos=historicoPedidos.map(p=>({...p,timestamp:p.timestamp||p.id}));
+
+/* Migração: se havia histórico antigo sem registros administrativos, importa uma única vez. */
+if(!registrosAdministracao.length && historicoPedidos.length){
+  registrosAdministracao=historicoPedidos.map(p=>({...p,timestamp:p.timestamp||p.id}));
+  salvar("dk_administracao",registrosAdministracao);
+}
+salvar("dk_administracao",registrosAdministracao);
+const hoje=new Date();
+document.getElementById("mesRelatorio").value=`${hoje.getFullYear()}-${String(hoje.getMonth()+1).padStart(2,"0")}`;
+document.getElementById("taxaEntrega").addEventListener("input",atualizar);
+atualizar();
 </script>
 </body>
 </html>
